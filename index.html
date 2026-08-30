@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Junior Web Developer | NexusForge Technologies</title>
+  <meta name="description" content="Join NexusForge Technologies as a Junior Web Developer. Full-time on-site role in Lagos with intensive training, modern stack (React, Laravel, PHP, MySQL) and clear growth path to Full Stack & AI Integrator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --bg-elevated: #111827;
+      --bg-card: #151c2c;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.12);
+      --success: #22c55e;
+      --gold: #f59e0b;
+      --radius: 12px;
+      --shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), #a855f7);
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: white;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      padding: 5rem 0 4rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .badge::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 1.1rem;
+      background: linear-gradient(180deg, #fff 30%, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 24px -6px rgba(99, 102, 241, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -6px rgba(99, 102, 241, 0.65);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-hover);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 2.25rem;
+    }
+
+    /* ========== ABOUT ========== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .about-card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      font-weight: 650;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .icon-box {
+      width: 32px;
+      height: 32px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    /* ========== RESPONSIBILITIES ========== */
+    .resp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .resp-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .resp-item:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .resp-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .resp-item p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ========== REQUIREMENTS ========== */
+    .req-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 700px) {
+      .req-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .req-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+    }
+
+    .req-card h3 {
+      font-size: 1.05rem;
+      font-weight: 650;
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .req-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .req-list li {
+      display: flex;
+      gap: 0.7rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .req-list li::before {
+      content: '▹';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ========== OFFER ========== */
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .offer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .offer-card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-3px);
+    }
+
+    .offer-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .offer-card h4 {
+      font-size: 1rem;
+      font-weight: 650;
+      margin-bottom: 0.4rem;
+    }
+
+    .offer-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== APPLY ========== */
+    .apply-box {
+      background: linear-gradient(145deg, #151c2c 0%, #1a2236 100%);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 16px;
+      padding: 2.75rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .apply-box::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 200px;
+      background: radial-gradient(ellipse, rgba(99, 102, 241, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .apply-box h2 {
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
+      font-weight: 750;
+      margin-bottom: 0.6rem;
+      position: relative;
+    }
+
+    .apply-box > p {
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 1.75rem;
+      position: relative;
+    }
+
+    .apply-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .step {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      text-align: left;
+      min-width: 200px;
+      flex: 1 1 200px;
+      max-width: 260px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--accent-hover);
+      margin-bottom: 0.35rem;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .step span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .apply-email {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 0.95rem 2rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 10px 28px -8px rgba(99, 102, 241, 0.6);
+      position: relative;
+    }
+
+    .apply-email:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .apply-note {
+      margin-top: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      position: relative;
+    }
+
+    .apply-note a {
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    .apply-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 650;
+      font-size: 0.95rem;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-contact a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-contact a:hover {
+      color: var(--accent-hover);
+    }
+
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ========== TECH PILLS ========== */
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 2.5rem;
+    }
+
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <div class="logo-mark">NF</div>
+        NexusForge Technologies
+      </a>
+      <a href="#apply" class="nav-cta">Apply Now →</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Open Position · Lagos · Full-time</div>
+      <h1>Junior Web Developer</h1>
+      <p class="hero-sub">
+        An entry-level role for ambitious builders who want to master modern web technologies,
+        ship real products, and grow into a Full Stack Developer &amp; AI Integrator.
+      </p>
+
+      <div class="hero-meta">
+        <div class="meta-item"><strong>Location</strong> Lagos (On-site)</div>
+        <div class="meta-item"><strong>Type</strong> Full-time</div>
+        <div class="meta-item"><strong>Schedule</strong> Mon – Fri</div>
+        <div class="meta-item"><strong>Start</strong> Immediate</div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#apply" class="btn-primary">Apply for this role</a>
+        <a href="#role" class="btn-secondary">Learn more</a>
+      </div>
+
+      <div class="tech-row">
+        <span class="tech-pill">React</span>
+        <span class="tech-pill">Laravel</span>
+        <span class="tech-pill">PHP</span>
+        <span class="tech-pill">MySQL</span>
+        <span class="tech-pill">HTML / CSS</span>
+        <span class="tech-pill">cPanel</span>
+        <span class="tech-pill">SSL &amp; Security</span>
+        <span class="tech-pill">SEO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT THE ROLE -->
+  <section id="role">
+    <div class="container">
+      <div class="section-label">The Opportunity</div>
+      <h2 class="section-title">Build real products. Grow fast.</h2>
+      <p class="section-desc">
+        This is not a theoretical internship. You will join a small, focused team, receive three months of
+        intensive hands-on training, and immediately contribute to live applications used by real users.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3><span class="icon-box">🚀</span> Intensive Training</h3>
+          <p>
+            A structured three-month programme designed to rapidly bring you up to speed with our stack,
+            coding standards, and deployment workflow so you can contribute confidently from day one.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3><span class="icon-box">📈</span> Clear Growth Path</h3>
+          <p>
+            Start as Junior Web Developer and progress toward Full Stack Developer and AI Integrator roles.
+            We invest in people who show initiative, write clean code, and care about user experience.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3><span class="icon-box">🏢</span> On-site Collaboration</h3>
+          <p>
+            Work side-by-side with senior developers and designers in our Lagos office. Real-time feedback,
+            pair programming, and daily knowledge sharing accelerate learning far beyond remote isolation.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3><span class="icon-box">🛠️</span> Modern Stack</h3>
+          <p>
+            React front-ends, Laravel backends, MySQL databases, cPanel deployments, SSL, performance
+            optimisation, and practical AI integration opportunities as you grow.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESPONSIBILITIES -->
+  <section>
+    <div class="container">
+      <div class="section-label">What You Will Do</div>
+      <h2 class="section-title">Core responsibilities</h2>
+      <p class="section-desc">
+        You will own features end-to-end — from turning designs into code to deploying secure,
+        fast, production-ready websites.
+      </p>
+
+      <div class="resp-grid">
+        <div class="resp-item">
+          <div class="resp-num">01</div>
+          <p>Convert high-fidelity designs into clean, responsive HTML, PHP and React pages that match the original vision pixel-perfectly.</p>
+        </div>
+        <div class="resp-item">
+          <div class="resp-num">02</div>
+          <p>Build and maintain full web applications using Laravel, following modern MVC patterns and best practices.</p>
+        </div>
+        <div class="resp-item">
+          <div class="resp-num">03</div>
+          <p>Design, create and optimise MySQL (and MSSQL where required) databases that power reliable, scalable applications.</p>
+        </div>
+        <div class="resp-item">
+          <div class="resp-num">04</div>
+          <p>Connect front-end pages to databases securely and efficiently, ensuring data integrity and performance.</p>
+        </div>
+        <div class="resp-item">
+          <div class="resp-num">05</div>
+          <p>Deploy websites to production environments, manage cPanel, implement SSL certificates and harden overall website security.</p>
+        </div>
+        <div class="resp-item">
+          <div class="resp-num">06</div>
+          <p>Optimise features for maximum speed, scalability and search engine visibility while writing clean, readable, testable code.</p>
+        </div>
+        <div class="resp-item">
+          <div class="resp-num">07</div>
+          <p>Identify, diagnose and resolve issues on existing web pages and applications with precision and care.</p>
+        </div>
+        <div class="resp-item">
+          <div class="resp-num">08</div>
+          <p>Collaborate closely with the team, meet agreed deadlines, and continuously improve both product quality and personal craft.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section>
+    <div class="container">
+      <div class="section-label">Who We Are Looking For</div>
+      <h2 class="section-title">Requirements &amp; person specification</h2>
+      <p class="section-desc">
+        We value attitude, curiosity and craftsmanship as highly as current technical knowledge.
+        If you learn fast and care about quality, we want to hear from you.
+      </p>
+
+      <div class="req-columns">
+        <div class="req-card">
+          <h3>⚙️ Technical Requirements</h3>
+          <ul class="req-list">
+            <li>Solid understanding of the software development life cycle</li>
+            <li>Practical experience with UI/UX principles and design handoff</li>
+            <li>Strong knowledge of React, HTML, CSS and modern web tooling</li>
+            <li>Core working knowledge of PHP and the Laravel framework</li>
+            <li>Database design &amp; development skills (MySQL / MSSQL)</li>
+            <li>Familiarity with web application security, SSL and SEO fundamentals</li>
+            <li>Ability to write clean, maintainable and testable code</li>
+            <li>Willingness and ability to learn new concepts quickly</li>
+          </ul>
+        </div>
+        <div class="req-card">
+          <h3>👤 Person Specification</h3>
+          <ul class="req-list">
+            <li>Excellent interpersonal skills — communicates in a friendly, open and constructive manner</li>
+            <li>Able to work independently with minimal supervision once trained</li>
+            <li>Genuine team player who supports colleagues and shares knowledge</li>
+            <li>High attention to detail and commitment to producing work of a high standard</li>
+            <li>Self-motivated, organised and flexible in approach</li>
+            <li>Passionate about web technologies and continuous improvement</li>
+            <li>Ready to work full-time on-site from Monday to Friday</li>
+            <li>Eager to grow into a Full Stack Developer &amp; AI Integrator role</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE OFFER -->
+  <section>
+    <div class="container">
+      <div class="section-label">Why Join Us</div>
+      <h2 class="section-title">What you can expect</h2>
+      <p class="section-desc">
+        We invest heavily in people who invest in themselves. Here is what comes with the role.
+      </p>
+
+      <div class="offer-grid">
+        <div class="offer-card">
+          <div class="offer-icon">📚</div>
+          <h4>3-Month Intensive Training</h4>
+          <p>Structured onboarding and skill acceleration with senior developers.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">💼</div>
+          <h4>Competitive Package</h4>
+          <p>Attractive compensation with clear progression and performance reviews.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🧠</div>
+          <h4>Mentorship</h4>
+          <p>Direct access to experienced engineers who care about your growth.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🛠️</div>
+          <h4>Real Production Work</h4>
+          <p>Ship features used by real users — no endless toy projects.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🔮</div>
+          <h4>AI Integration Path</h4>
+          <p>Opportunity to explore and implement AI features as you advance.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🏢</div>
+          <h4>Professional Environment</h4>
+          <p>Modern Lagos office, collaborative culture, high standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section id="apply">
+    <div class="container">
+      <div class="apply-box">
+        <h2>Ready to build with us?</h2>
+        <p>
+          Send your CV and a short cover letter explaining why you are a strong fit.
+          We review every application carefully and respond to shortlisted candidates.
+        </p>
+
+        <div class="apply-steps">
+          <div class="step">
+            <div class="step-num">STEP 01</div>
+            <strong>Prepare your documents</strong>
+            <span>Updated CV + brief cover letter (PDF preferred)</span>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 02</div>
+            <strong>Contact me</strong>
+            <span>WhatsApp is the fastest way to reach me</span>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 03</div>
+            <strong>Message title</strong>
+            <span>Junior Web Developer Application - Your Full Name</span>
+          </div>
+        </div>
+
+        <!-- Primary contact buttons -->
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.9rem;margin-bottom:1.75rem;position:relative;">
+          <a href="https://wa.me/2348105718393?text=Hello%20Akerele%2C%20I%20would%20like%20to%20apply%20for%20the%20Junior%20Web%20Developer%20position." 
+             class="apply-email" 
+             style="background:#25D366;box-shadow:0 10px 28px -8px rgba(37,211,102,0.45);" 
+             target="_blank" 
+             rel="noopener">
+            Chat on WhatsApp
+          </a>
+          <a href="tel:+2348105718393" class="btn-secondary">
+            Call 0810 571 8393
+          </a>
+        </div>
+
+        <!-- Email -->
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:1.35rem 1.6rem;position:relative;max-width:420px;margin:0 auto;text-align:center;">
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.45rem;letter-spacing:0.06em;text-transform:uppercase;font-weight:600;">
+            Email
+          </p>
+          <p style="font-family:'JetBrains Mono',monospace;font-size:1.15rem;font-weight:600;color:#fff;word-break:break-all;user-select:all;">
+            aoluwadamilare01@gmail.com
+          </p>
+        </div>
+
+        <p class="apply-note" style="margin-top:1.6rem;">
+          Applications are reviewed on a rolling basis. Early applications are encouraged.<br>
+          You will receive a response if shortlisted.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo-mark" style="width:28px;height:28px;font-size:0.7rem;">NF</div>
+          NexusForge Technologies
+        </div>
+        <div class="footer-contact">
+          <a href="https://wa.me/2348105718393" target="_blank" rel="noopener">WhatsApp: 0810 571 8393</a>
+          <a href="tel:+2348105718393">Call: 0810 571 8393</a>
+          <span style="user-select:all;">aoluwadamilare01@gmail.com</span>
+          <span>Lagos, Nigeria</span>
+        </div>
+      </div>
+      <div class="footer-copy">
+        © 2026 NexusForge Technologies. All rights reserved. · Built for excellence.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
